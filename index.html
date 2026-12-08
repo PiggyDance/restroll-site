@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RestRoll — Black Screen Video &amp; Audio Recorder for Android</title>
+  <meta name="description" content="Record 1080p HD video &amp; optional audio with your OLED screen pitch-black. Fragmented crash-safe MP4 saving, live storage estimator, and 100% local privacy on Android." />
+  <meta name="keywords" content="black screen video recorder android, screen off camera, background video recorder, low power camera, OLED black screen recording, dashcam recorder android, 息屏录像, 黑屏录像机, 低功耗相机" />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="canonical" href="https://restroll.piggydance.tech/" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-512.png" />
+
+  <meta property="og:title" content="RestRoll — Black Screen Video &amp; Audio Recorder" />
+  <meta property="og:description" content="True OLED black-screen recording, optional AAC audio, 720p/1080p quality presets, and crash-safe fragmented MP4 saving for Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://restroll.piggydance.tech/" />
+  <meta property="og:image" content="https://restroll.piggydance.tech/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RestRoll — Black Screen Video &amp; Audio Recorder" />
+  <meta name="twitter:description" content="Record for hours with your screen pitch-black. Crash-safe local MP4s, optional audio, zero cloud uploads." />
+  <meta name="twitter:image" content="https://restroll.piggydance.tech/assets/og-cover.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RestRoll: Black Screen Camera",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "PhotographyApplication",
+    "softwareVersion": "2.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PiggyDance",
+      "url": "https://piggydance.tech/"
+    },
+    "url": "https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera",
+    "image": "https://restroll.piggydance.tech/assets/icon-512.png",
+    "description": "Low-power black-screen video and optional audio recorder for Android with true OLED blackout mode, fragmented crash-safe MP4 saving, and 100% local on-device storage."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does RestRoll record video with the screen off or black?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RestRoll runs a transparent Android camera foreground service with an optional true-black OLED overlay. Tap Black Screen to cut display power immediately while recording continues smoothly, and double-tap anytime to wake the controls."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will I lose my video if my battery dies or the phone crashes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. RestRoll writes fragmented MP4 segments directly to storage every few seconds so completed footage up to the last fragment remains recoverable even after an unexpected shutdown."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can RestRoll record audio while the screen is black?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Audio recording is optional and off by default for privacy. Toggle the Audio pill in the viewfinder to capture clear AAC audio alongside 720p or 1080p video."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my videos uploaded to the cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. All video and audio recordings stay strictly on your device in local storage and optionally in your system Photos gallery under Movies/RestRoll."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #07080a;
+      --bg-elev: #111317;
+      --glass: rgba(24, 26, 32, 0.72);
+      --glass-strong: rgba(30, 33, 40, 0.88);
+      --hairline: rgba(255, 255, 255, 0.11);
+      --hairline-strong: rgba(255, 255, 255, 0.2);
+      --ink: #f5f5f7;
+      --muted: #98989f;
+      --red: #ff3b30;
+      --amber: #ffd60a;
+      --blue: #0a84ff;
+      --green: #30d158;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --max-w: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+      background:
+        radial-gradient(900px 520px at 50% -120px, rgba(255, 59, 48, 0.14), transparent 62%),
+        radial-gradient(720px 440px at 85% 18%, rgba(10, 132, 255, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    /* Sticky Liquid Glass Nav */
+    .nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(7, 8, 10, 0.72);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-pill button.active {
+      background: var(--ink);
+      color: #07080a;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #07080a;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .nav-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hairline);
+      color: #d6d6dc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 12px var(--red);
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.25rem, 4.7vw, 3.6rem);
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+    .hero-accent {
+      background: linear-gradient(135deg, #ffffff 15%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      margin: 0 0 30px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 540px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #07080a;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      box-shadow: 0 12px 34px rgba(255, 255, 255, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(255, 255, 255, 0.2);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); }
+    .hero-meta {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Phone Showcase */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 59, 48, 0.22) 0%, rgba(10, 132, 255, 0.12) 48%, transparent 72%);
+      filter: blur(26px);
+      pointer-events: none;
+    }
+    .hero-phone {
+      position: relative;
+      width: min(300px, 82vw);
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      background: #0b0c10;
+    }
+    .hero-phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 72px;
+    }
+    .stat-card {
+      background: var(--glass);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .stat-lbl {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Section Headers */
+    .section { padding: 40px 0 48px; }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Bento Features */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .feature-card:hover {
+      border-color: var(--hairline-strong);
+      transform: translateY(-2px);
+    }
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--hairline);
+      margin-bottom: 16px;
+    }
+    .icon-badge.red { color: var(--red); background: rgba(255, 59, 48, 0.12); border-color: rgba(255, 59, 48, 0.26); }
+    .icon-badge.amber { color: var(--amber); background: rgba(255, 214, 10, 0.12); border-color: rgba(255, 214, 10, 0.24); }
+    .icon-badge.blue { color: var(--blue); background: rgba(10, 132, 255, 0.12); border-color: rgba(10, 132, 255, 0.26); }
+    .icon-badge.green { color: var(--green); background: rgba(48, 209, 88, 0.12); border-color: rgba(48, 209, 88, 0.26); }
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      letter-spacing: -0.015em;
+    }
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Screenshots Gallery */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .shot-card {
+      margin: 0;
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--hairline-strong);
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot-card figcaption {
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Use Cases */
+    .scenarios {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .scenario {
+      background: var(--glass);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .scenario h3 {
+      margin: 12px 0 6px;
+      font-size: 0.98rem;
+    }
+    .scenario p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 780px;
+    }
+    details {
+      background: var(--glass);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .chev {
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    details[open] summary .chev { transform: rotate(180deg); }
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Bottom Banner CTA */
+    .download-banner {
+      margin: 56px 0 24px;
+      padding: 44px 36px;
+      border-radius: 28px;
+      border: 1px solid var(--hairline-strong);
+      background:
+        radial-gradient(600px 260px at 85% 0%, rgba(255, 59, 48, 0.16), transparent 60%),
+        linear-gradient(135deg, #13161c 0%, #0b0d11 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .download-banner h2 { margin-bottom: 8px; }
+    .download-banner p { margin: 0; color: var(--muted); max-width: 520px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--hairline);
+      margin-top: 48px;
+      padding: 32px 0 56px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(14px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 86vh;
+      max-width: min(440px, 92vw);
+      border-radius: 24px;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Language visibility */
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: initial; }
+    html[lang="zh"] [data-lang="zh"] { display: initial; }
+    html[lang="en"] .block[data-lang="en"],
+    html[lang="zh"] .block[data-lang="zh"] { display: block; }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 44px; }
+      .lead { margin-left: auto; margin-right: auto; }
+      .cta-row, .hero-meta { justify-content: center; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .bento, .scenarios { grid-template-columns: 1fr; }
+      .download-banner { padding: 30px 22px; }
+      .nav-cta span.hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav-shell">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon-192.png" alt="RestRoll icon" width="32" height="32" />
+        <span>RestRoll</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features"><span data-lang="en">Features</span><span data-lang="zh">核心特性</span></a>
+        <a href="#screenshots"><span data-lang="en">Screenshots</span><span data-lang="zh">应用界面</span></a>
+        <a href="#faq"><span data-lang="en">FAQ</span><span data-lang="zh">常见问题</span></a>
+        <a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="zh">隐私政策</span></a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-pill" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-zh" onclick="setLang('zh')">中文</button>
+        </div>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span class="hide-xs"><span data-lang="en">Google Play</span><span data-lang="zh">前往下载</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span data-lang="en">RestRoll v2.0 · Liquid Glass · Android</span>
+          <span data-lang="zh">RestRoll v2.0 · 液态玻璃全新设计 · Android</span>
+        </div>
+        <h1>
+          <span data-lang="en">Record for hours.<br /><span class="hero-accent">Screen pitch-black.</span></span>
+          <span data-lang="zh">息屏持久录制。<br /><span class="hero-accent">断电不丢一秒画面。</span></span>
+        </h1>
+        <p class="lead">
+          <span data-lang="en">A low-power black-screen video &amp; optional audio recorder built for long sessions. True OLED blackout saves battery, fragmented MP4 protects every second, and everything stays 100% local on your phone.</span>
+          <span data-lang="zh">专为长时间拍摄打造的低功耗息屏录像机。纯黑 OLED 遮罩大幅省电，分段写入 MP4 防止意外断电丢片，可选录音，所有视频仅保存在本地。</span>
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span data-lang="en">Get it on Google Play</span>
+            <span data-lang="zh">在 Google Play 免费下载</span>
+          </a>
+          <a class="btn-secondary" href="#screenshots">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span data-lang="en">Explore v2.0 UI</span>
+            <span data-lang="zh">查看实机界面</span>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-lang="en">No account · Zero cloud upload</span>
+            <span data-lang="zh">免登录 · 零云端上传</span>
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+            <span data-lang="en">Android 7.0+ · Rated 3+</span>
+            <span data-lang="zh">支持 Android 7.0+ · 3+ 分级</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-phone">
+          <img id="hero-shot" src="assets/en-US/01-viewfinder.webp" alt="RestRoll v2.0 Liquid Glass viewfinder interface" width="540" height="960" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Specs Strip -->
+    <section class="stats" aria-label="Highlights">
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--amber);">0-Nit OLED</div>
+        <div class="stat-lbl"><span data-lang="en">True black screen overlay</span><span data-lang="zh">纯黑 OLED 防烧屏省电遮罩</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--ink);">1080p + AAC</div>
+        <div class="stat-lbl"><span data-lang="en">Eco, Standard &amp; High presets</span><span data-lang="zh">三档画质与可选高清录音</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--green);">Crash-Safe</div>
+        <div class="stat-lbl"><span data-lang="en">Fragmented MP4 saved live</span><span data-lang="zh">持续分段落盘，断电可恢复</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--blue);">100% Local</div>
+        <div class="stat-lbl"><span data-lang="en">Auto-save to system Photos</span><span data-lang="zh">自动存入系统相册，不上传云端</span></div>
+      </div>
+    </section>
+
+    <!-- Features Bento -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <div class="section-tag"><span data-lang="en">Engineered for endurance</span><span data-lang="zh">为长时间录制而生</span></div>
+        <h2>
+          <span data-lang="en">Everything you need for calm, reliable long-form recording.</span>
+          <span data-lang="zh">冷静、克制、每一帧都稳稳落盘。</span>
+        </h2>
+        <p class="section-sub">
+          <span data-lang="en">Redesigned from the ground up in v2.0 with Apple-inspired edge-to-edge Liquid Glass controls and real hardware efficiency.</span>
+          <span data-lang="zh">v2.0 全面重构交互与底层管线，既拥有全屏液态玻璃的顺滑手感，又兼顾极低发热与可靠性。</span>
+        </p>
+      </div>
+
+      <div class="bento">
+        <article class="feature-card">
+          <div class="icon-badge amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+          <h3><span data-lang="en">True OLED Blackout Mode</span><span data-lang="zh">真·OLED 纯黑省电遮罩</span></h3>
+          <p><span data-lang="en">Tap once during recording to drop the display to pure #000000 black with anti-burn-in pixel drift. Double-tap anywhere to wake instantly.</span><span data-lang="zh">录制中一键进入纯黑 #000000 息屏遮罩，内置防烧屏微移计时；双击屏幕随时唤回控制栏。</span></p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <h3><span data-lang="en">Optional AAC Audio Toggle</span><span data-lang="zh">一键可选高清同步录音</span></h3>
+          <p><span data-lang="en">Muted by default for privacy. Tap the Audio pill to record crisp AAC audio synchronized with video, requesting microphone permission only when you opt in.</span><span data-lang="zh">默认静音保护隐私；需要收声时轻点顶部「音频」胶囊即可开启 AAC 同步录音，按需申请权限。</span></p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3><span data-lang="en">Crash-Safe Fragmented MP4</span><span data-lang="zh">分段写入 · 断电不丢片</span></h3>
+          <p><span data-lang="en">Video and audio fragments flush to storage continuously. If battery runs out or the system kills the process, recorded footage recovers on next launch.</span><span data-lang="zh">视频与音频每数秒自动分段持久化到存储。即便手机没电自动关机，已完成片段也能无损恢复。</span></p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </div>
+          <h3><span data-lang="en">3 Quality Tiers &amp; Live Hours Left</span><span data-lang="zh">三档画质与实时可录时长</span></h3>
+          <p><span data-lang="en">Switch between Eco 720p, Standard 1080p, and High 1080p while seeing real-time remaining recording hours calculated from free storage.</span><span data-lang="zh">自由切换省电 720p、标准 1080p 与高清 1080p，顶部实时根据剩余空间换算可录制小时数。</span></p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <h3><span data-lang="en">Auto-Save to Photos &amp; 4× Playback</span><span data-lang="zh">自动存相册与 4× 极速回放</span></h3>
+          <p><span data-lang="en">Finished clips automatically export to Movies/RestRoll. Review long captures fast with built-in 0.5×, 1×, 2×, and 4× playback speeds and 1-tap share.</span><span data-lang="zh">录制结束自动同步至系统相册 Movies/RestRoll；内置 0.5×–4× 倍速播放器与一键分享。</span></p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </div>
+          <h3><span data-lang="en">Honest, Transparent Privacy</span><span data-lang="zh">透明前台状态，拒绝暗箱</span></h3>
+          <p><span data-lang="en">Always displays Android's camera/mic privacy indicator and an ongoing notification with a Stop button. No cloud servers, no account required.</span><span data-lang="zh">始终保留 Android 系统级隐私绿点与可随时停止的前台通知；所有录像完全本地存储，绝不上传。</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section id="screenshots" class="section">
+      <div class="section-head">
+        <div class="section-tag"><span data-lang="en">Interface preview</span><span data-lang="zh">实机界面一览</span></div>
+        <h2>
+          <span data-lang="en">Designed like a native pro camera.</span>
+          <span data-lang="zh">像原生专业相机一样直觉顺手。</span>
+        </h2>
+        <p class="section-sub">
+          <span data-lang="en">Click any screenshot to inspect full size.</span>
+          <span data-lang="zh">点击任意截图可放大查看细节。</span>
+        </p>
+      </div>
+
+      <div class="gallery-strip">
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img data-shot="01-viewfinder.webp" src="assets/en-US/01-viewfinder.webp" alt="Liquid Glass viewfinder with zoom and quality pill" loading="lazy" width="540" height="960" />
+          <figcaption><span data-lang="en">Liquid Glass Viewfinder</span><span data-lang="zh">全屏液态玻璃取景</span></figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img data-shot="02-oled-blackout.webp" src="assets/en-US/02-oled-blackout.webp" alt="True OLED black screen recording overlay" loading="lazy" width="540" height="960" />
+          <figcaption><span data-lang="en">True OLED Blackout</span><span data-lang="zh">OLED 纯黑省电遮罩</span></figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img data-shot="03-recording-controls.webp" src="assets/en-US/03-recording-controls.webp" alt="Active recording controls with live saved timer" loading="lazy" width="540" height="960" />
+          <figcaption><span data-lang="en">Live Fragment Progress</span><span data-lang="zh">实时落盘与录中控制</span></figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img data-shot="04-quality-photos.webp" src="assets/en-US/04-quality-photos.webp" alt="Recording quality selector and storage estimate" loading="lazy" width="540" height="960" />
+          <figcaption><span data-lang="en">Quality &amp; Auto-Save</span><span data-lang="zh">三档画质与自动存相册</span></figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img data-shot="05-playback-share.webp" src="assets/en-US/05-playback-share.webp" alt="2-column thumbnail gallery and playback" loading="lazy" width="540" height="960" />
+          <figcaption><span data-lang="en">Gallery &amp; 4× Review</span><span data-lang="zh">相册管理与倍速回放</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-tag"><span data-lang="en">Built for real scenarios</span><span data-lang="zh">高频使用场景</span></div>
+        <h2><span data-lang="en">One quiet tool, endless long-take uses.</span><span data-lang="zh">一款安静的工具，覆盖所有长录场景。</span></h2>
+      </div>
+      <div class="scenarios">
+        <div class="scenario">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <h3><span data-lang="en">Dashcam &amp; Cycling</span><span data-lang="zh">行车与骑行记录</span></h3>
+          <p><span data-lang="en">Keep your phone cool on a mount without blinding glare during night drives.</span><span data-lang="zh">夜间车载或骑行固定不刺眼，降低屏幕发热与掉电。</span></p>
+        </div>
+        <div class="scenario">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <h3><span data-lang="en">Lectures &amp; Talks</span><span data-lang="zh">课堂与会议纪要</span></h3>
+          <p><span data-lang="en">Capture full multi-hour sessions with optional audio and skim back at 2×–4× speed.</span><span data-lang="zh">开启同步录音完整记录数小时课程，课后 2×–4× 快速回看。</span></p>
+        </div>
+        <div class="scenario">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <h3><span data-lang="en">Study &amp; Crafting</span><span data-lang="zh">专注学习与手作延时</span></h3>
+          <p><span data-lang="en">Record desk sessions, painting, or cooking without your screen staying lit for hours.</span><span data-lang="zh">记录绘画、手作或自习全过程，告别屏幕常亮耗电与分心。</span></p>
+        </div>
+        <div class="scenario">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <h3><span data-lang="en">Overnight Monitoring</span><span data-lang="zh">夜间宠物与环境观察</span></h3>
+          <p><span data-lang="en">Pitch-black OLED screen keeps dark rooms undisturbed while footage saves safely.</span><span data-lang="zh">纯黑屏幕不打扰夜间睡眠环境，分段写入稳妥保存整晚画面。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="section-head">
+        <div class="section-tag">FAQ</div>
+        <h2><span data-lang="en">Frequently asked questions</span><span data-lang="zh">常见问题解答</span></h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>
+            <span><span data-lang="en">How does RestRoll record with the screen black or locked?</span><span data-lang="zh">RestRoll 如何在黑屏或锁屏状态下保持录制？</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p><span data-lang="en">RestRoll runs a standard Android foreground camera service (with a persistent notification and Stop button). Tap Black Screen to cover the screen in pure #000000 black on OLED devices, or turn off the display via the power button—recording keeps running smoothly.</span><span data-lang="zh">RestRoll 通过标准的 Android 前台相机服务持续录制（并在通知栏常驻「停止」按钮）。录制时可一键开启纯黑 OLED 省电遮罩，或按电源键熄屏，后台录制仍会稳定运行。</span></p>
+        </details>
+        <details>
+          <summary>
+            <span><span data-lang="en">What happens if my battery dies mid-recording?</span><span data-lang="zh">如果录制到一半手机没电关机了，视频会损坏吗？</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p><span data-lang="en">Unlike normal cameras that lose the whole file if interrupted, RestRoll writes fragmented MP4 clips continuously to local storage. Next time you open RestRoll, it automatically recovers the completed footage.</span><span data-lang="zh">不会丢失整段视频。与普通相机中断即损坏不同，RestRoll 会持续按片段写入本地存储；下次打开应用时会自动恢复已落盘的完整片段。</span></p>
+        </details>
+        <details>
+          <summary>
+            <span><span data-lang="en">Does RestRoll record audio too?</span><span data-lang="zh">支持同时录制声音吗？</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p><span data-lang="en">Yes. Audio is off by default; tap the Audio pill in the top bar whenever you want synchronized AAC audio. Microphone permission is only requested when you turn Audio on.</span><span data-lang="zh">支持。为保护隐私默认静音录制，轻点取景器顶部的「音频」按钮即可开启 AAC 同步录音，且仅在开启时请求麦克风权限。</span></p>
+        </details>
+        <details>
+          <summary>
+            <span><span data-lang="en">Where are my recordings saved, and are they private?</span><span data-lang="zh">录像保存在哪里？会上传到服务器吗？</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p><span data-lang="en">Recordings stay 100% on your device. When Auto-save to Photos is enabled, finished MP4s are copied straight to your system gallery under Movies/RestRoll. Nothing is ever uploaded to any cloud server.</span><span data-lang="zh">所有录像 100% 保存在您的设备本地，绝不上传任何云端服务器。开启「自动存相册」后，完成的 MP4 会直接保存到系统相册的 Movies/RestRoll 目录。</span></p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Download CTA -->
+    <section class="download-banner">
+      <div>
+        <h2><span data-lang="en">Ready to save battery on your next long take?</span><span data-lang="zh">下一次长时间拍摄，把电量留给画面。</span></h2>
+        <p><span data-lang="en">Free on Google Play for Android 7.0+. No account required.</span><span data-lang="zh">Google Play 免费下载，支持 Android 7.0+，免登录即开即录。</span></p>
+      </div>
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span data-lang="en">Download RestRoll</span>
+        <span data-lang="zh">立即下载 RestRoll</span>
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>RestRoll</strong> · <span data-lang="en">Designed by</span><span data-lang="zh">设计出品</span>
+        <a href="https://piggydance.tech/" target="_blank" rel="noopener" style="text-decoration:none; color: var(--ink); font-weight: 600;">PiggyDance</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://minvolume.piggydance.tech/" target="_blank" rel="noopener">Min Volume</a>
+        <a href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="zh">隐私政策</span></a>
+        <a href="mailto:narutow.cn@gmail.com"><span data-lang="en">Support</span><span data-lang="zh">联系支持</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full size RestRoll screenshot" />
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      var localeDir = lang === 'zh' ? 'zh-CN' : 'en-US';
+      var hero = document.getElementById('hero-shot');
+      if (hero) hero.src = 'assets/' + localeDir + '/01-viewfinder.webp';
+      document.querySelectorAll('img[data-shot]').forEach(function (img) {
+        img.src = 'assets/' + localeDir + '/' + img.getAttribute('data-shot');
+      });
+      document.title = lang === 'zh'
+        ? 'RestRoll 息屏录像机 — OLED 黑屏省电高清录像与同步录音'
+        : 'RestRoll — Black Screen Video & Audio Recorder for Android';
+      try { localStorage.setItem('restroll_lang', lang); } catch (e) {}
+    }
+
+    function openLightbox(fig) {
+      var img = fig.querySelector('img');
+      var lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = img.src;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    (function initLang() {
+      var saved = null;
+      try { saved = localStorage.getItem('restroll_lang'); } catch (e) {}
+      if (saved === 'zh' || saved === 'en') {
+        setLang(saved);
+      } else if ((navigator.language || '').toLowerCase().startsWith('zh')) {
+        setLang('zh');
+      } else {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>

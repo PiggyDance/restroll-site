@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://restroll.piggydance.tech/sitemap.xml

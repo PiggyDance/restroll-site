@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安卓手机怎么息屏录像省电且不发烫？完整实操指南 — RestRoll</title>
+  <meta name="description" content="详解安卓手机长时间录像发热掉电的真正原因，以及如何用纯黑 OLED 遮罩、合理码率与后台白名单实现数小时低功耗息屏录像。" />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="canonical" href="https://restroll.piggydance.tech/zh/guides/android-screen-off-video-recording.html" />
+  <link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/record-video-screen-off-android.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/android-screen-off-video-recording.html" />
+  <link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/record-video-screen-off-android.html" />
+  <link rel="icon" type="image/png" href="../../assets/icon-192.png" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "安卓手机怎么息屏录像省电且不发烫？完整实操指南",
+    "description": "使用纯黑 OLED 省电遮罩、合理码率与标准前台相机服务，在安卓手机上稳定完成多小时低功耗息屏录像。",
+    "inLanguage": "zh-Hans",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": { "@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/" },
+    "publisher": { "@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/" },
+    "mainEntityOfPage": "https://restroll.piggydance.tech/zh/guides/android-screen-off-video-recording.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "RestRoll", "item": "https://restroll.piggydance.tech/zh/" },
+      { "@type": "ListItem", "position": 2, "name": "实用攻略", "item": "https://restroll.piggydance.tech/zh/#guides" },
+      { "@type": "ListItem", "position": 3, "name": "安卓手机息屏录像省电指南" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav-shell">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../../assets/icon-192.png" alt="RestRoll 应用图标" width="32" height="32" />
+        <span>RestRoll</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">核心特性</a>
+        <a href="../#compare">方案对比</a>
+        <a href="../#guides">实用攻略</a>
+        <a href="../../privacy.html">隐私政策</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-pill" role="navigation" aria-label="语言切换">
+          <a href="../../guides/record-video-screen-off-android.html">EN</a>
+          <a href="./android-screen-off-video-recording.html" class="active" aria-current="page">中文</a>
+        </div>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">前往下载</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../">RestRoll</a>
+      <span>/</span>
+      <a href="../#guides">实用攻略</a>
+      <span>/</span>
+      <span>安卓息屏省电录像</span>
+    </nav>
+
+    <h1>安卓手机怎么息屏录像省电且不发烫？完整实操指南</h1>
+    <div class="article-meta">
+      <span>更新于 2026 年 12 月 8 日</span>
+      <span>·</span>
+      <span>阅读约 4 分钟</span>
+      <span>·</span>
+      <span>支持 Android 7.0+</span>
+    </div>
+
+    <article class="prose">
+      <p>想用手机连续录制两小时课堂讲座、夜间行车路况或一整晚桌面自习时，系统自带相机往往撑不过半小时：屏幕高亮常亮、机身迅速发烫触发降频，一旦按下电源键锁屏，录像更是立刻中断。</p>
+
+      <h2>为什么“屏幕常亮”是长时间录像最大的耗电与发热源？</h2>
+      <p>现代安卓芯片的硬件 H.264 视频编码器其实非常省电。持续 1080p 录像时，<strong>高达 35%–55% 的整机功耗和热量来自高亮屏幕与实时预览合成</strong>，而屏幕面板的热量会直接传导到电池和摄像头模组，加速过热保护。</p>
+      <p>对于目前主流的 OLED / AMOLED 屏幕手机（如 Pixel、三星 Galaxy、小米、一加、OPPO、vivo 等），显示纯黑像素（<code>#000000</code>）时对应像素点完全不发光。只要关闭画面预览或盖上纯黑 OLED 遮罩，就能瞬间砍掉绝大部分屏幕功耗。</p>
+
+      <h2>分步实操：用 RestRoll 开启低功耗息屏录像</h2>
+      <ol>
+        <li><strong>在 Google Play 安装 RestRoll</strong>，授予相机权限（默认静音录制，仅在需要录音时才按需请求麦克风权限）。</li>
+        <li><strong>在左上角选择合适画质档位</strong>（顶部会实时显示剩余空间还能录多少小时）：
+          <ul>
+            <li><strong>省电 720p（2 Mbps）</strong>：每小时仅约 0.9 GB，适合整晚监控、课堂或 6 小时以上超长录制。</li>
+            <li><strong>标准 1080p（4.5 Mbps）</strong>：每小时约 2.0 GB，行车记录、骑行与日常长录最均衡。</li>
+            <li><strong>高清 1080p（8 Mbps）</strong>：每小时约 3.6 GB，适合细节要求高的画面拍摄。</li>
+          </ul>
+        </li>
+        <li><strong>按需开启录音</strong>：点击右上角「音频」胶囊即可开启 AAC 同步录音；纯画面记录保持静音更省电也更私密。</li>
+        <li><strong>点击开始录制，随后轻点「黑屏省电」</strong>进入纯黑 <code>#000000</code> OLED 遮罩（或直接按电源键锁屏，后台仍会持续录制）。</li>
+        <li><strong>双击屏幕任意位置</strong>即可随时唤回控制界面，查看进度或停止保存。</li>
+      </ol>
+
+      <div class="callout">
+        <strong>防烧屏设计：</strong>RestRoll 的纯黑遮罩界面会定时微移极暗的状态文字，即使通宵连续录制 8 小时也不会在 OLED 屏幕上留下残影。
+      </div>
+
+      <h2>防止国产定制系统在后台误杀长时录像</h2>
+      <p>RestRoll 使用 Android 官方标准的前台相机服务，通知栏常驻可随时停止的录制状态。如果你使用的是小米澎湃 OS / MIUI、华为、OPPO 或 vivo 手机，建议在系统「应用电池管理」中将 RestRoll 设为<strong>无限制</strong>，即可避免熄屏超过一小时后被系统激进省电策略清理。</p>
+
+      <h2>息屏录像安全吗？会不会偷传隐私？</h2>
+      <p>完全透明可控。录制期间 Android 状态栏始终显示系统级绿色相机/麦克风指示灯，通知栏常驻「停止」按钮；所有音视频文件 100% 保存在本机，绝不上传任何云端服务器。</p>
+    </article>
+
+    <section class="download-banner" style="margin-top: 36px;">
+      <div>
+        <h2>立即在安卓手机上体验 RestRoll</h2>
+        <p>真·OLED 纯黑省电遮罩、可选 AAC 录音、分段 MP4 断电可恢复、100% 本地保存。</p>
+      </div>
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">前往 Google Play 下载</a>
+    </section>
+
+    <section class="related-guides">
+      <h3>更多实用攻略</h3>
+      <div class="related-links">
+        <a href="prevent-corrupted-mp4-power-loss.html"><span>手机录像中途没电关机视频损坏怎么办？分段 MP4 落盘原理解析</span><span>→</span></a>
+        <a href="old-android-phone-dashcam-guide.html"><span>把闲置旧安卓机改造成低功耗行车与夜间记录仪</span><span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>RestRoll</strong> · 设计出品 <a href="https://piggydance.tech/" target="_blank" rel="noopener" style="text-decoration:none; color: var(--ink); font-weight: 600;">PiggyDance</a></div>
+      <div class="footer-links">
+        <a href="../">返回首页</a>
+        <a href="../../guides/record-video-screen-off-android.html">English</a>
+        <a href="../../privacy.html">隐私政策</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

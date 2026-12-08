@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手机录像中途没电关机视频损坏怎么办？分段 MP4 原理解析 — RestRoll</title>
+  <meta name="description" content="为什么手机录像到一半断电关机，几个 GB 的 MP4 视频就打不开？一文讲透 MP4 moov 索引机制，以及分段 MP4 实时落盘如何彻底避免丢片。" />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="canonical" href="https://restroll.piggydance.tech/zh/guides/prevent-corrupted-mp4-power-loss.html" />
+  <link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/prevent-corrupted-mp4-power-loss.html" />
+  <link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+  <link rel="icon" type="image/png" href="../../assets/icon-192.png" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "手机录像中途没电关机视频损坏怎么办？分段 MP4 落盘原理解析",
+    "description": "解析传统 MP4 断电损坏的底层原因，以及分段 MP4 实时写入如何保障长时间录像意外中断仍能自动恢复。",
+    "inLanguage": "zh-Hans",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": { "@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/" },
+    "publisher": { "@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/" },
+    "mainEntityOfPage": "https://restroll.piggydance.tech/zh/guides/prevent-corrupted-mp4-power-loss.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "RestRoll", "item": "https://restroll.piggydance.tech/zh/" },
+      { "@type": "ListItem", "position": 2, "name": "实用攻略", "item": "https://restroll.piggydance.tech/zh/#guides" },
+      { "@type": "ListItem", "position": 3, "name": "防止断电导致 MP4 损坏" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav-shell">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../../assets/icon-192.png" alt="RestRoll 应用图标" width="32" height="32" />
+        <span>RestRoll</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">核心特性</a>
+        <a href="../#compare">方案对比</a>
+        <a href="../#guides">实用攻略</a>
+        <a href="../../privacy.html">隐私政策</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-pill" role="navigation" aria-label="语言切换">
+          <a href="../../guides/prevent-corrupted-mp4-battery-dies.html">EN</a>
+          <a href="./prevent-corrupted-mp4-power-loss.html" class="active" aria-current="page">中文</a>
+        </div>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">前往下载</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../">RestRoll</a>
+      <span>/</span>
+      <a href="../#guides">实用攻略</a>
+      <span>/</span>
+      <span>分段 MP4 防断电丢片</span>
+    </nav>
+
+    <h1>手机录像中途没电关机视频损坏怎么办？分段 MP4 落盘原理解析</h1>
+    <div class="article-meta">
+      <span>更新于 2026 年 12 月 8 日</span>
+      <span>·</span>
+      <span>阅读约 3 分钟</span>
+      <span>·</span>
+      <span>数据可靠性</span>
+    </div>
+
+    <article class="prose">
+      <p>很多人都有过崩溃的经历：录了整整三小时的自驾、会议或演出，结果中途手机没电自动关机，开机后相册里躺着一个 4 GB 的 <code>.mp4</code> 文件，点开却提示<strong>“无法播放此视频”</strong>。</p>
+
+      <h2>为什么普通 MP4 一断电就整段报废？</h2>
+      <p>绝大多数手机相机使用传统的 <code>MediaRecorder</code> 单文件写入方式：录制过程中只往巨大的 <code>mdat</code> 数据块里持续追加裸帧，直到你手动按下<strong>停止</strong>按钮，才会在文件末尾补写整部视频的“目录索引表”（即 <code>moov</code> atom）。</p>
+      <p>一旦中途电量耗尽、过热重启或被系统强杀，这份 <code>moov</code> 索引根本来不及写入。尽管硬盘里实实在在存了几个 GB 的画面，普通播放器却找不到每一帧的位置和时间戳，只能判定文件损坏。</p>
+
+      <h2>分段 MP4（Fragmented MP4）如何彻底解决断电丢片？</h2>
+      <p>RestRoll 放弃了脆弱的单文件封尾方式，改为<strong>持续分段写入（fMP4）</strong>：每间隔几秒钟就将独立的索引头（<code>moof</code>）与画面数据（<code>mdat</code>）一起落盘到存储中。</p>
+      <ul>
+        <li>每一个已写完的小片段都自带完整的关键帧索引与音画同步时间戳。</li>
+        <li>录制界面顶部会实时显示已安全落盘的时长（例如<strong>已保存 14:22</strong>），心里完全有底。</li>
+        <li>哪怕下一秒手机直接拔电关机，最多只损失最后未写完的 1–2 秒；重新打开 RestRoll 即可自动恢复前面全部完整视频。</li>
+      </ul>
+
+      <div class="callout">
+        <strong>导出仍是通用标准 MP4：</strong>正常停止录制或自动同步到系统相册（<code>Movies/RestRoll</code>）时，RestRoll 会自动把视频和可选 AAC 音轨无损封装成通用 MP4，微信、剪映、YouTube 与桌面播放器均可直接打开。
+      </div>
+
+      <h2>日常长时录制的 3 条防丢建议</h2>
+      <ol>
+        <li>开录前看一眼 RestRoll 左上角实时估算的剩余可录小时数，确保留足冗余空间。</li>
+        <li>超过 2 小时的录制优先选择<strong>省电 720p</strong> 或<strong>标准 1080p</strong>，减少文件体积与写入压力。</li>
+        <li>在录像库顶部开启<strong>自动存相册</strong>，每段录完自动备份到系统相册目录。</li>
+      </ol>
+    </article>
+
+    <section class="download-banner" style="margin-top: 36px;">
+      <div>
+        <h2>告别“没电就废片”的焦虑</h2>
+        <p>RestRoll 采用持续分段 MP4 引擎，同时支持纯黑 OLED 息屏省电。</p>
+      </div>
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">免费下载 RestRoll</a>
+    </section>
+
+    <section class="related-guides">
+      <h3>更多实用攻略</h3>
+      <div class="related-links">
+        <a href="android-screen-off-video-recording.html"><span>安卓手机怎么息屏录像省电且不发烫？完整实操指南</span><span>→</span></a>
+        <a href="old-android-phone-dashcam-guide.html"><span>把闲置旧安卓机改造成低功耗行车与夜间记录仪</span><span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>RestRoll</strong> · 设计出品 <a href="https://piggydance.tech/" target="_blank" rel="noopener" style="text-decoration:none; color: var(--ink); font-weight: 600;">PiggyDance</a></div>
+      <div class="footer-links">
+        <a href="../">返回首页</a>
+        <a href="../../guides/prevent-corrupted-mp4-battery-dies.html">English</a>
+        <a href="../../privacy.html">隐私政策</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

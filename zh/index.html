@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RestRoll 息屏录像机 — 安卓 OLED 黑屏省电高清录像与同步录音</title>
+  <meta name="description" content="专为长时间拍摄打造的安卓低功耗息屏录像机。纯黑 OLED 遮罩省电降温，分段写入 MP4 断电不丢片，一键可选 AAC 录音，自动存相册且零云端上传。" />
+  <meta name="keywords" content="息屏录像, 黑屏录像机, 安卓息屏录视频, 低功耗相机, OLED黑屏录像, 手机行车记录仪, 断电不丢视频, RestRoll" />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="canonical" href="https://restroll.piggydance.tech/zh/" />
+  <link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/" />
+  <link rel="icon" type="image/png" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icon-512.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <meta property="og:title" content="RestRoll 息屏录像机 — OLED 黑屏省电 · 断电不丢片" />
+  <meta property="og:description" content="真·OLED 纯黑省电遮罩、可选 AAC 高清录音、三档画质与实时可录时长，分段写入 MP4 保护每一秒画面。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://restroll.piggydance.tech/zh/" />
+  <meta property="og:image" content="https://restroll.piggydance.tech/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RestRoll 息屏录像机 — OLED 黑屏省电高清录像" />
+  <meta name="twitter:description" content="息屏持久录制，断电不丢一秒画面。所有视频 100% 本地保存，免登录零上传。" />
+  <meta name="twitter:image" content="https://restroll.piggydance.tech/assets/og-cover.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RestRoll：息屏省电高清录像机",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "PhotographyApplication",
+    "softwareVersion": "2.0",
+    "inLanguage": "zh-Hans",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PiggyDance",
+      "url": "https://piggydance.tech/"
+    },
+    "url": "https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera",
+    "image": "https://restroll.piggydance.tech/assets/icon-512.png",
+    "description": "安卓低功耗息屏录像机，支持纯黑 OLED 防烧屏省电遮罩、可选同步录音、分段 MP4 防断电丢片，以及 100% 本地相册保存。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "RestRoll 如何在黑屏或锁屏状态下保持录像？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RestRoll 通过标准的 Android 前台相机服务持续录制，并常驻可随时停止的通知栏控制。录制时可一键开启纯黑 OLED 遮罩大幅省电，或直接锁屏熄屏，后台仍会稳定录制。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "录制中途手机没电关机，视频会损坏丢失吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会丢失整段视频。RestRoll 采用分段 MP4 落盘机制，每数秒自动将已完成画面写入本地存储；即便意外断电，下次打开应用也能自动恢复已录片段。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "息屏录像时可以同步录音吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支持。默认静音录制保护隐私，轻点顶部音频按钮即可开启 AAC 同步录音，且仅在开启时请求麦克风权限。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "录像保存在哪里？会上传到云端服务器吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "绝不上传云端。所有录像均保存在手机本地，开启自动存相册后会自动导出到系统相册 Movies/RestRoll 目录。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="nav-shell">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img src="../assets/icon-192.png" alt="RestRoll 应用图标" width="32" height="32" />
+        <span>RestRoll</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">核心特性</a>
+        <a href="#compare">方案对比</a>
+        <a href="#screenshots">应用界面</a>
+        <a href="#guides">实用攻略</a>
+        <a href="#faq">常见问题</a>
+        <a href="../privacy.html">隐私政策</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-pill" role="navigation" aria-label="语言切换">
+          <a href="../">EN</a>
+          <a href="./" class="active" aria-current="page">中文</a>
+        </div>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span class="hide-xs">前往下载</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span>RestRoll v2.0 · 液态玻璃全新设计 · Android</span>
+        </div>
+        <h1>息屏持久录制。<br /><span class="hero-accent">断电不丢一秒画面。</span></h1>
+        <p class="lead">专为长时间拍摄打造的低功耗息屏录像机。纯黑 OLED 遮罩大幅省电降温，分段写入 MP4 防止意外断电丢片，支持一键可选录音，所有视频仅保存在本地。</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>在 Google Play 免费下载</span>
+          </a>
+          <a class="btn-secondary" href="#screenshots">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>查看实机界面</span>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>免登录 · 零云端上传</span>
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+            <span>支持 Android 7.0+ · 3+ 分级</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-phone">
+          <img src="../assets/zh-CN/01-viewfinder.webp" alt="RestRoll v2.0 液态玻璃中文取景界面" width="540" height="960" />
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="核心规格">
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--amber);">0-Nit OLED</div>
+        <div class="stat-lbl">纯黑 OLED 防烧屏省电遮罩</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">1080p + AAC</div>
+        <div class="stat-lbl">三档画质与可选高清录音</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--green);">断电可恢复</div>
+        <div class="stat-lbl">持续分段写入 MP4 落盘</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--blue);">100% 本地</div>
+        <div class="stat-lbl">自动存系统相册，零云端上传</div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head">
+        <div class="section-tag">为长时间录制而生</div>
+        <h2>冷静、克制、每一帧都稳稳落盘。</h2>
+        <p class="section-sub">v2.0 全面重构交互与底层管线，兼顾苹果风格全屏液态玻璃手感与极低发热、高可靠持久化能力。</p>
+      </div>
+
+      <div class="bento">
+        <article class="feature-card">
+          <div class="icon-badge amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+          <h3>真·OLED 纯黑省电遮罩</h3>
+          <p>录制中一键进入纯黑 #000000 遮罩，内置防烧屏定时微移；关闭屏幕发光降低整机温度，双击屏幕随时唤回控制栏。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <h3>一键可选 AAC 高清同步录音</h3>
+          <p>默认静音录制保护隐私；需要收声时轻点顶部「音频」胶囊即可开启同步录音，仅在开启时按需申请麦克风权限。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>分段写入 · 断电不丢片</h3>
+          <p>视频与音频每数秒自动分段持久化至本地存储。即便手机没电自动关机或系统强杀，已完成片段下次启动自动无损恢复。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </div>
+          <h3>三档画质与实时可录时长</h3>
+          <p>支持省电 720p、标准 1080p 与高清 1080p 三档码率，顶部实时按手机剩余空间精准估算还能录制多少小时。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <h3>自动存相册与 4× 极速回放</h3>
+          <p>录制结束自动导出至系统相册 Movies/RestRoll；内置 0.5×、1×、2×、4× 倍速回放器与一键分享，长视频快速复盘。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </div>
+          <h3>透明前台状态，拒绝暗箱</h3>
+          <p>始终保留 Android 系统级隐私绿点与常驻停止通知；不设账号体系，不上传任何音视频文件至云端。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="section-head">
+        <div class="section-tag">为什么选择 RestRoll</div>
+        <h2>与系统原生相机、普通后台录像 App 的核心对比</h2>
+        <p class="section-sub">针对长时录制最痛的三个问题——发热掉电、断电坏片、隐私顾虑——做彻底的工程优化。</p>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th class="col-restroll">RestRoll v2.0</th>
+              <th>系统原生相机</th>
+              <th>普通后台录像 App</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>黑屏 / 熄屏持续省电录像</td>
+              <td class="col-restroll"><span class="tag-yes">支持</span>（纯黑 OLED 遮罩 + 锁屏继续）</td>
+              <td><span class="tag-no">不支持</span>（锁屏即中断录像）</td>
+              <td><span class="tag-warn">部分支持</span>（常保留预览发热）</td>
+            </tr>
+            <tr>
+              <td>没电关机或崩溃后恢复视频</td>
+              <td class="col-restroll"><span class="tag-yes">支持</span>（分段 MP4 实时落盘）</td>
+              <td><span class="tag-no">极易损坏</span>（单文件未封尾即报废）</td>
+              <td><span class="tag-no">不支持</span>（传统单文件写入）</td>
+            </tr>
+            <tr>
+              <td>可选录音（默认关闭保护隐私）</td>
+              <td class="col-restroll"><span class="tag-yes">支持</span>（顶部一键切换 AAC 录音）</td>
+              <td>强制索要麦克风权限</td>
+              <td>常捆绑大量无关权限</td>
+            </tr>
+            <tr>
+              <td>剩余空间实时换算可录时长</td>
+              <td class="col-restroll"><span class="tag-yes">支持</span>（三档画质动态估算）</td>
+              <td><span class="tag-no">不支持</span></td>
+              <td><span class="tag-no">不支持</span></td>
+            </tr>
+            <tr>
+              <td>自动存系统相册与 4× 倍速回放</td>
+              <td class="col-restroll"><span class="tag-yes">支持</span>（Movies/RestRoll）</td>
+              <td>需跳系统相册手动拖动</td>
+              <td>文件隐藏在私有目录难查找</td>
+            </tr>
+            <tr>
+              <td>云端上传与账号登录</td>
+              <td class="col-restroll"><span class="tag-yes">零上传 / 免登录</span></td>
+              <td>视系统云同步设置而定</td>
+              <td>良莠不齐</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="section-head">
+        <div class="section-tag">实机界面一览</div>
+        <h2>像原生专业相机一样直觉顺手。</h2>
+        <p class="section-sub">点击任意截图可全屏放大查看细节。</p>
+      </div>
+
+      <div class="gallery-strip">
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="../assets/zh-CN/01-viewfinder.webp" alt="全屏液态玻璃取景与画质预览" loading="lazy" width="540" height="960" />
+          <figcaption>全屏液态玻璃取景</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="../assets/zh-CN/02-oled-blackout.webp" alt="OLED 纯黑防烧屏省电遮罩" loading="lazy" width="540" height="960" />
+          <figcaption>OLED 纯黑省电遮罩</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="../assets/zh-CN/03-recording-controls.webp" alt="实时分段保存进度与录中控制" loading="lazy" width="540" height="960" />
+          <figcaption>实时落盘与录中控制</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="../assets/zh-CN/04-quality-photos.webp" alt="三档画质选择与自动存相册" loading="lazy" width="540" height="960" />
+          <figcaption>三档画质与自动存相册</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="../assets/zh-CN/05-playback-share.webp" alt="双列缩略图相册与倍速回放" loading="lazy" width="540" height="960" />
+          <figcaption>相册管理与倍速回放</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="guides" class="section">
+      <div class="section-head">
+        <div class="section-tag">实用攻略</div>
+        <h2>让每一格电量都录得更久、更稳。</h2>
+        <p class="section-sub">关于安卓息屏录像省电技巧、防断电丢片原理，以及旧手机改行车/夜间记录仪的完整实操指南。</p>
+      </div>
+
+      <div class="guides-grid">
+        <a class="guide-card" href="guides/android-screen-off-video-recording.html">
+          <div>
+            <div class="guide-kicker">省电降温</div>
+            <h3>安卓手机怎么息屏录像省电且不发烫？</h3>
+            <p>拆解长时间录像耗电发热的真正元凶，以及如何用纯黑 OLED 遮罩 + 合理码率把录制续航拉长 2 倍以上。</p>
+          </div>
+          <span class="guide-more">阅读指南 →</span>
+        </a>
+
+        <a class="guide-card" href="guides/prevent-corrupted-mp4-power-loss.html">
+          <div>
+            <div class="guide-kicker">防丢片原理</div>
+            <h3>手机录像中途没电关机视频损坏怎么办？</h3>
+            <p>讲清楚普通 MP4 为何断电就打不开，以及分段 MP4 持续落盘如何让突发关机也能保住绝大部分画面。</p>
+          </div>
+          <span class="guide-more">阅读指南 →</span>
+        </a>
+
+        <a class="guide-card" href="guides/old-android-phone-dashcam-guide.html">
+          <div>
+            <div class="guide-kicker">旧机再利用</div>
+            <h3>把闲置旧安卓机改造成低功耗行车与夜间记录仪</h3>
+            <p>支架安装、温控设置、720p/1080p 存储容量测算，以及 4× 倍速快速回看的实用清单。</p>
+          </div>
+          <span class="guide-more">阅读指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="section-head">
+        <div class="section-tag">常见问题</div>
+        <h2>关于 RestRoll 的常见疑问</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>
+            <span>RestRoll 如何在黑屏或锁屏状态下保持录制？</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p>RestRoll 通过标准的 Android 前台相机服务持续录制（并在通知栏常驻「停止」按钮）。录制时可一键开启纯黑 OLED 省电遮罩，或按电源键熄屏，后台录制仍会稳定运行。</p>
+        </details>
+        <details>
+          <summary>
+            <span>如果录制到一半手机没电关机了，视频会损坏吗？</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p>不会丢失整段视频。与普通相机中断即损坏不同，RestRoll 会持续按片段写入本地存储；下次打开应用时会自动恢复已落盘的完整片段。</p>
+        </details>
+        <details>
+          <summary>
+            <span>支持同时录制声音吗？</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p>支持。为保护隐私默认静音录制，轻点取景器顶部的「音频」按钮即可开启 AAC 同步录音，且仅在开启时请求麦克风权限。</p>
+        </details>
+        <details>
+          <summary>
+            <span>录像保存在哪里？会上传到服务器吗？</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p>所有录像 100% 保存在您的设备本地，绝不上传任何云端服务器。开启「自动存相册」后，完成的 MP4 会直接保存到系统相册的 Movies/RestRoll 目录。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="download-banner">
+      <div>
+        <h2>下一次长时间拍摄，把电量留给画面。</h2>
+        <p>Google Play 免费下载，支持 Android 7.0+，免登录即开即录。</p>
+      </div>
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span>立即下载 RestRoll</span>
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>RestRoll</strong> · 设计出品
+        <a href="https://piggydance.tech/" target="_blank" rel="noopener" style="text-decoration:none; color: var(--ink); font-weight: 600;">PiggyDance</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://minvolume.piggydance.tech/" target="_blank" rel="noopener">Min Volume</a>
+        <a href="../">English</a>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:narutow.cn@gmail.com">联系支持</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="截图预览" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="RestRoll 全屏截图预览" />
+  </div>
+
+  <script>
+    function openLightbox(fig) {
+      var img = fig.querySelector('img');
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>

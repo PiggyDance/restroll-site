@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Android Videos Corrupt When Battery Dies (Fragmented MP4 Guide) — RestRoll</title>
+  <meta name="description" content="Standard Android camera apps lose the entire MP4 if your battery runs out mid-recording. Learn how the MP4 moov atom works and how fragmented MP4 keeps long footage safe." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="canonical" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+  <link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/prevent-corrupted-mp4-power-loss.html" />
+  <link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+  <link rel="icon" type="image/png" href="../assets/icon-192.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why Android Videos Corrupt When Your Battery Dies — and How Fragmented MP4 Fixes It",
+    "description": "Technical breakdown of why standard MP4 recordings fail after power loss on Android and how fragmented MP4 writing enables automatic recovery.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": { "@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/" },
+    "publisher": { "@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/" },
+    "mainEntityOfPage": "https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "RestRoll", "item": "https://restroll.piggydance.tech/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://restroll.piggydance.tech/#guides" },
+      { "@type": "ListItem", "position": 3, "name": "Prevent Corrupted MP4 on Power Loss" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav-shell">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../assets/icon-192.png" alt="RestRoll app icon" width="32" height="32" />
+        <span>RestRoll</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../#features">Features</a>
+        <a href="../#compare">Compare</a>
+        <a href="../#guides">Guides</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-pill" role="navigation" aria-label="Language">
+          <a href="./prevent-corrupted-mp4-battery-dies.html" class="active" aria-current="page">EN</a>
+          <a href="../zh/guides/prevent-corrupted-mp4-power-loss.html">中文</a>
+        </div>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">RestRoll</a>
+      <span>/</span>
+      <a href="../#guides">Guides</a>
+      <span>/</span>
+      <span>Crash-Safe Fragmented MP4</span>
+    </nav>
+
+    <h1>Why Android Videos Corrupt When Your Battery Dies — and How Fragmented MP4 Fixes It</h1>
+    <div class="article-meta">
+      <span>Updated Dec 8, 2026</span>
+      <span>·</span>
+      <span>3 min read</span>
+      <span>·</span>
+      <span>Storage Reliability</span>
+    </div>
+
+    <article class="prose">
+      <p>Nothing is more frustrating than recording a 3-hour trip, lecture, or overnight observation only to discover a 4 GB <code>.mp4</code> file that shows <strong>"Can't play video"</strong> because the battery hit 0% before you pressed Stop.</p>
+
+      <h2>The hidden weakness of standard MP4 files: the <code>moov</code> atom</h2>
+      <p>Most Android camera apps rely on <code>MediaRecorder</code>, which writes raw encoded video frames sequentially into a massive <code>mdat</code> block and waits until you tap <strong>Stop</strong> to write the file index (the <code>moov</code> atom) at the very end.</p>
+      <p>If your phone shuts down from low battery, overheats, or Android's out-of-memory killer terminates the app, that final <code>moov</code> table is never written. Even though gigabytes of video data exist on disk, standard media players cannot decode a single frame.</p>
+
+      <h2>How Fragmented MP4 (fMP4) solves power-loss corruption</h2>
+      <p>Instead of waiting for the end of the session to build one giant index, <strong>Fragmented MP4</strong> writes self-contained mini-indexes (<code>moof</code> + <code>mdat</code> pairs) every few seconds directly to storage.</p>
+      <ul>
+        <li>Every completed fragment already carries its own timestamps, keyframe offsets, and audio/video sync metadata.</li>
+        <li>You see live confirmation right in the RestRoll HUD (for example, <strong>Saved 14:22</strong>) showing how much footage is already safely flushed to disk.</li>
+        <li>If power drops unexpectedly, only the last unfinished 1–2 seconds are lost—everything prior recovers automatically the next time you open RestRoll.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Standard MP4 export included:</strong> When you stop a recording normally or export to your system Photos gallery (<code>Movies/RestRoll</code>), RestRoll cleanly packages your video and optional AAC audio into a universally playable MP4 compatible with WhatsApp, YouTube, Premiere, and CapCut.
+      </div>
+
+      <h2>Best practices for zero-loss long recordings</h2>
+      <ol>
+        <li>Check RestRoll's top storage pill (e.g. <code>~45h left</code>) before starting to confirm you have plenty of free space.</li>
+        <li>Use <strong>Eco (720p)</strong> or <strong>Standard (1080p)</strong> to avoid unnecessary multi-gigabyte files.</li>
+        <li>Enable <strong>Auto-save to Photos</strong> in the Library sheet so finished clips copy straight to your gallery automatically.</li>
+      </ol>
+    </article>
+
+    <section class="download-banner" style="margin-top: 36px;">
+      <div>
+        <h2>Stop losing hours of video to sudden shutdowns</h2>
+        <p>RestRoll writes crash-safe fragmented MP4 clips live while keeping your screen pitch-black.</p>
+      </div>
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.piggydance.lowpowercamera" target="_blank" rel="noopener">Download RestRoll</a>
+    </section>
+
+    <section class="related-guides">
+      <h3>More RestRoll guides</h3>
+      <div class="related-links">
+        <a href="record-video-screen-off-android.html"><span>How to Record Video with the Screen Off on Android (Without Draining Battery)</span><span>→</span></a>
+        <a href="old-android-phone-dashcam-timelapse.html"><span>Turn an Old Android Phone Into a Low-Power Dashcam or Overnight Recorder</span><span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>RestRoll</strong> · Designed by <a href="https://piggydance.tech/" target="_blank" rel="noopener" style="text-decoration:none; color: var(--ink); font-weight: 600;">PiggyDance</a></div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../zh/guides/prevent-corrupted-mp4-power-loss.html">简体中文</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

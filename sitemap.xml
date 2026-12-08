@@ -1,10 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://restroll.piggydance.tech/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/" />
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://restroll.piggydance.tech/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://restroll.piggydance.tech/guides/record-video-screen-off-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/record-video-screen-off-android.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/android-screen-off-video-recording.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/record-video-screen-off-android.html" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://restroll.piggydance.tech/zh/guides/android-screen-off-video-recording.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/record-video-screen-off-android.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/android-screen-off-video-recording.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/record-video-screen-off-android.html" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/prevent-corrupted-mp4-power-loss.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://restroll.piggydance.tech/zh/guides/prevent-corrupted-mp4-power-loss.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/prevent-corrupted-mp4-power-loss.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/prevent-corrupted-mp4-battery-dies.html" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://restroll.piggydance.tech/guides/old-android-phone-dashcam-timelapse.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/old-android-phone-dashcam-timelapse.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/old-android-phone-dashcam-guide.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/old-android-phone-dashcam-timelapse.html" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://restroll.piggydance.tech/zh/guides/old-android-phone-dashcam-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://restroll.piggydance.tech/guides/old-android-phone-dashcam-timelapse.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://restroll.piggydance.tech/zh/guides/old-android-phone-dashcam-guide.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://restroll.piggydance.tech/guides/old-android-phone-dashcam-timelapse.html" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://restroll.piggydance.tech/privacy.html</loc>

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>RestRoll: Screen-Off Camera · Privacy Policy &amp; 隐私政策</title>
-  <meta name="description" content="RestRoll Screen-Off &amp; Black Screen 1080p Camera — Privacy Policy covering camera, optional microphone audio, local Photos storage, MP4 export, and Google AdMob advertising." />
+  <meta name="description" content="RestRoll Screen-Off &amp; Black Screen 1080p Camera — Privacy Policy covering camera, optional microphone audio, local Photos storage, MP4 export, Google AdMob advertising, and Firebase Analytics &amp; Crashlytics." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://restroll.piggydance.tech/privacy.html" />
   <link rel="icon" href="https://restroll.piggydance.tech/assets/icon-192.png" />
   <meta property="og:site_name" content="RestRoll" />
   <meta property="og:title" content="RestRoll: Screen-Off Camera · Privacy Policy &amp; 隐私政策" />
-  <meta property="og:description" content="RestRoll Screen-Off &amp; Black Screen 1080p Camera — Privacy Policy covering camera, optional microphone audio, local Photos storage, MP4 export, and Google AdMob advertising." />
+  <meta property="og:description" content="RestRoll Screen-Off &amp; Black Screen 1080p Camera — Privacy Policy covering camera, optional microphone audio, local Photos storage, MP4 export, Google AdMob advertising, and Firebase Analytics &amp; Crashlytics." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://restroll.piggydance.tech/privacy.html" />
   <style>
@@ -56,7 +56,7 @@ ul { padding-left: 1.25rem; margin: 0 0 0.9rem; }
 
     <article id="en" lang="en">
       <h1>Privacy Policy — RestRoll</h1>
-      <div class="updated">Updated <time datetime="2026-12-10">December 10, 2026</time> · Package: <code>com.piggydance.lowpowercamera</code></div>
+      <div class="updated">Updated <time datetime="2026-12-14">December 14, 2026</time> · Package: <code>com.piggydance.lowpowercamera</code></div>
       <p>This policy explains how RestRoll, published by PiggyDance (小猪跳动), handles information in the app.</p>
       <h3>1. Camera &amp; optional microphone access</h3>
       <p>RestRoll uses camera access to show a preview and record video that you explicitly start. An active recording can continue while the display is in OLED black-screen mode or locked, with an ongoing system notification providing a stop control. Audio recording is optional: only when you enable Audio does RestRoll request microphone access, used solely to record audio into your local video file.</p>
@@ -65,15 +65,17 @@ ul { padding-left: 1.25rem; margin: 0 0 0.9rem; }
       <p>RestRoll requires no account and does not upload your recordings to developer servers. Private recordings are excluded from Android backup and device transfer.</p>
       <h3>3. Advertising (Google AdMob &amp; UMP consent)</h3>
       <p>RestRoll integrates <strong>Google Mobile Ads SDK (AdMob)</strong> and <strong>Google User Messaging Platform (UMP)</strong> to support ongoing development and maintenance. Depending on your region and consent selections, Google AdMob and its partners may collect and share device identifiers (including Android Advertising ID), approximate location, diagnostics, crash logs, and ad interaction data encrypted in transit, in accordance with <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">Google’s Privacy Policy</a>. In regions requiring consent (such as the EEA/UK), you can review or update your choices anytime via “Ad privacy choices” in the About screen.</p>
-      <h3>4. Retention &amp; deletion</h3>
+      <h3>4. Analytics &amp; crash reporting (Firebase)</h3>
+      <p>RestRoll integrates <strong>Google Analytics for Firebase</strong> and <strong>Firebase Crashlytics</strong> to understand aggregate app usage (such as recording duration buckets, quality presets, black-screen mode usage, and ad delivery stability) and diagnose crashes. These telemetry events never include video frames, audio content, file names, or account credentials, are encrypted in transit, and synchronize consent preferences with Google Consent Mode / UMP where required.</p>
+      <h3>5. Retention &amp; deletion</h3>
       <p>Original recordings stay in private app storage until you delete them in the app, clear app storage, or uninstall RestRoll. Copies saved to Photos or shared elsewhere remain in those locations until you delete them separately.</p>
-      <h3>5. Children’s privacy &amp; Contact</h3>
+      <h3>6. Children’s privacy &amp; Contact</h3>
       <p>RestRoll is intended for a general audience and is not directed to children under 13. For privacy questions, contact PiggyDance at <a href="mailto:narutow.cn@gmail.com">narutow.cn@gmail.com</a>.</p>
     </article>
 
     <article id="zh-cn" lang="zh-Hans">
       <h2 class="policy-heading">隐私政策 — RestRoll</h2>
-      <div class="updated">更新于 <time datetime="2026-12-10">2026 年 12 月 10 日</time> · 包名：<code>com.piggydance.lowpowercamera</code></div>
+      <div class="updated">更新于 <time datetime="2026-12-14">2026 年 12 月 14 日</time> · 包名：<code>com.piggydance.lowpowercamera</code></div>
       <p>本政策说明 PiggyDance（小猪跳动）发布的 RestRoll 如何处理应用内信息。</p>
       <h3>1. 相机与可选麦克风权限</h3>
       <p>RestRoll 使用相机权限显示取景并在你主动开始后录制视频。录制可在 OLED 纯黑屏或锁屏状态下继续，系统通知会持续显示并提供停止入口。录音为可选功能：仅当你主动开启「有声」开关时，应用才会申请麦克风权限，且仅用于将声音写入你的本地视频文件。</p>
@@ -82,7 +84,9 @@ ul { padding-left: 1.25rem; margin: 0 0 0.9rem; }
       <p>RestRoll 无需注册账号，也不会将你的录像上传至开发者服务器。应用私有录像已排除出 Android 自动备份与迁移。</p>
       <h3>3. 广告服务（Google AdMob 与 UMP 隐私同意）</h3>
       <p>RestRoll 接入 <strong>Google AdMob</strong> 与 <strong>Google UMP</strong> 以支持应用的持续开发与维护。在传输加密保护下，Google AdMob 及其合作伙伴可能依据 <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">Google 隐私政策</a> 及你的地区同意设置收集并共享设备广告 ID、大致位置、崩溃日志、诊断与广告交互数据。在适用地区，你可随时在「关于」页面的「广告隐私选项」中修改偏好。</p>
-      <h3>4. 保留、删除与联系方式</h3>
+      <h3>4. 使用统计与崩溃诊断（Firebase）</h3>
+      <p>RestRoll 集成 <strong>Google Analytics for Firebase</strong> 与 <strong>Firebase Crashlytics</strong>，用于统计匿名汇总的功能使用习惯（如录制时长区间、画质档位、息屏遮罩使用情况与广告加载稳定性）及崩溃诊断。上报事件绝不包含视频画面、音频内容、文件名或账号信息，全程加密传输，并在适用地区同步遵循 Google Consent Mode / UMP 隐私同意设置。</p>
+      <h3>5. 保留、删除与联系方式</h3>
       <p>应用私有目录中的录像原件会在你手动删除、清除应用数据或卸载后移除；已保存至系统相册或分享导出的副本需在对应位置单独删除。本应用并非面向 13 周岁以下儿童设计。如有隐私问题，请联系 <a href="mailto:narutow.cn@gmail.com">narutow.cn@gmail.com</a>。</p>
     </article>
   </main>
